@@ -1,0 +1,97 @@
+import { z } from "zod"
+
+// Schema para formulário de contato
+export const contactSchema = z.object({
+  nome: z
+    .string()
+    .min(3, "Nome deve ter pelo menos 3 caracteres")
+    .max(100, "Nome deve ter no máximo 100 caracteres"),
+  email: z
+    .string()
+    .email("E-mail inválido")
+    .min(1, "E-mail é obrigatório"),
+  empresa: z
+    .string()
+    .max(100, "Nome da empresa deve ter no máximo 100 caracteres")
+    .optional(),
+  telefone: z
+    .string()
+    .regex(
+      /^\(\d{2}\)\s\d{4,5}-\d{4}$|^\d{10,11}$/,
+      "Telefone deve estar no formato (11) 99999-9999 ou 11999999999"
+    )
+    .optional()
+    .or(z.literal("")),
+  assunto: z
+    .string()
+    .min(1, "Assunto é obrigatório"),
+  mensagem: z
+    .string()
+    .min(10, "Mensagem deve ter pelo menos 10 caracteres")
+    .max(1000, "Mensagem deve ter no máximo 1000 caracteres"),
+})
+
+// Schema para formulário de agendamento
+export const scheduleSchema = z.object({
+  // Informações pessoais
+  nome: z
+    .string()
+    .min(3, "Nome deve ter pelo menos 3 caracteres")
+    .max(100, "Nome deve ter no máximo 100 caracteres"),
+  email: z
+    .string()
+    .email("E-mail inválido")
+    .min(1, "E-mail é obrigatório"),
+  telefone: z
+    .string()
+    .regex(
+      /^\(\d{2}\)\s\d{4,5}-\d{4}$|^\d{10,11}$/,
+      "Telefone deve estar no formato (11) 99999-9999 ou 11999999999"
+    )
+    .optional()
+    .or(z.literal("")),
+  
+  // Informações da empresa
+  empresa: z
+    .string()
+    .min(2, "Nome da empresa deve ter pelo menos 2 caracteres")
+    .max(100, "Nome da empresa deve ter no máximo 100 caracteres"),
+  cargo: z
+    .string()
+    .min(2, "Cargo deve ter pelo menos 2 caracteres")
+    .max(100, "Cargo deve ter no máximo 100 caracteres"),
+  setor: z
+    .string()
+    .optional(),
+  tamanhoEmpresa: z
+    .string()
+    .optional(),
+  
+  // Desafios e expectativas
+  desafio: z
+    .string()
+    .min(20, "Desafio deve ter pelo menos 20 caracteres")
+    .max(1000, "Desafio deve ter no máximo 1000 caracteres"),
+  expectativa: z
+    .string()
+    .max(1000, "Expectativa deve ter no máximo 1000 caracteres")
+    .optional()
+    .or(z.literal("")),
+  
+  // Disponibilidade
+  disponibilidade: z
+    .string()
+    .optional(),
+  observacoes: z
+    .string()
+    .max(1000, "Observações devem ter no máximo 1000 caracteres")
+    .optional()
+    .or(z.literal("")),
+})
+
+// Tipos derivados dos schemas (para uso em JavaScript)
+// ContactFormData e ScheduleFormData são inferidos automaticamente pelo Zod
+
+
+
+
